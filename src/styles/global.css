@@ -1,22 +1,27 @@
 /* NEXORA design tokens: change the look here, not inside components. */
 :root {
   /* colour */
-  --bg: #07070c;
-  --bg-elevated: #0e0e16;
-  --glow: 139, 92, 246;            /* the purple as "r, g, b" for rgba(var(--glow), a) */
-  --purple: #8b5cf6;
-  --purple-strong: #7c3aed;
-  --text: #f5f5f7;
-  --text-muted: rgba(245, 245, 247, 0.64);
-  --text-faint: rgba(245, 245, 247, 0.4);
+  --bg: #08080e;
+  --bg-elevated: #10101a;
+  --glow: 124, 110, 240;           /* the purple as "r, g, b" for rgba(var(--glow), a) */
+  --purple: #7c6ef0;               /* periwinkle violet: arrow buttons, progress */
+  --purple-strong: #6a5ae0;
+  --lavender: #aa9fff;             /* small accents: eyebrow label, dots */
+  --cream: #f0e9d8;                /* headline, logo tile, Sign in, primary button */
+  --cream-hover: #fbf6ea;
+  --cream-ink: #15141c;            /* text on cream */
+  --text: #f3eee3;
+  --text-muted: rgba(243, 238, 227, 0.62);
+  --text-faint: rgba(243, 238, 227, 0.4);
   --line: rgba(255, 255, 255, 0.1);
-  --line-strong: rgba(255, 255, 255, 0.22);
+  --line-strong: rgba(255, 255, 255, 0.2);
   --glass: rgba(255, 255, 255, 0.04);
-  --glass-strong: rgba(255, 255, 255, 0.08);
+  --glass-strong: rgba(255, 255, 255, 0.07);
 
   /* type */
-  --font-display: "Instrument Serif", "Times New Roman", serif;
-  --font-sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Instrument Serif", "Times New Roman", serif;   /* italic second headline line */
+  --font-sans: "Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
 
   /* shape */
   --radius-sm: 8px;
@@ -24,10 +29,11 @@
   --radius-lg: 20px;
   --radius-pill: 999px;
 
-  /* layout */
-  --page-pad: clamp(16px, 3vw, 48px);
-  --announce-h: 40px;
-  --header-h: 72px;
+  /* layout (reference measured at 1440 x 900) */
+  --page-pad: clamp(16px, 1.65vw, 32px);
+  --announce-h: 44px;
+  --header-h: 82px;
+  --catnav-h: 68px;                /* category row along the bottom of the first screen */
 
   /* motion */
   --ease: cubic-bezier(0.65, 0, 0.25, 1);
@@ -43,8 +49,9 @@ body {
   min-height: 100vh;
   overflow-x: hidden; /* the 3D ring may reach past the viewport edge */
   background:
-    radial-gradient(ellipse 60% 50% at 68% 52%, rgba(var(--glow), 0.16), transparent 70%),
-    radial-gradient(ellipse 40% 40% at 12% 18%, rgba(var(--glow), 0.06), transparent 70%),
+    radial-gradient(ellipse 46% 42% at 66% 70%, rgba(var(--glow), 0.17), transparent 72%),
+    radial-gradient(ellipse 34% 60% at 96% 40%, rgba(70, 80, 170, 0.14), transparent 70%),
+    radial-gradient(ellipse 40% 40% at 10% 20%, rgba(var(--glow), 0.04), transparent 70%),
     var(--bg);
   background-attachment: fixed;
   color: var(--text);

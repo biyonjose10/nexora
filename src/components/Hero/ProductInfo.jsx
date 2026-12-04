@@ -1,46 +1,87 @@
 import { useEffect, useState } from 'react'
 import './ProductInfo.css'
 
-const SWAP_MS = 260 // fade-out time before the new product's text comes in
+const LEAVE_MS = 320 // old copy slides out, then the new copy rises in
+const pad = (n) => String(n).padStart(2, '0')
 
-export default function ProductInfo({ product, index }) {
+function ArrowRight() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M3 8h9.5M8.5 3.8 12.7 8l-4.2 4.2" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+}
+
+/**
+ * Left side of the hero: "01 / 06 —— CATEGORY", a two-line headline
+ * (bold sans + italic serif) and the two calls to action.
+ * Each line sits in a mask; on a product change the old lines slide up and out,
+ * then the new ones rise in one after another (keyed spans restart the animation).
+ */
+export default function ProductInfo({ product, index, total }) {
   const [shown, setShown] = useState({ product, index })
-  const [phase, setPhase] = useState('in')
+  const [leaving, setLeaving] = useState(false)
 
   useEffect(() => {
     if (product.id === shown.product.id) return undefined
-    setPhase('out')
+    setLeaving(true)
     const id = window.setTimeout(() => {
       setShown({ product, index })
-      setPhase('in')
-    }, SWAP_MS)
+      setLeaving(false)
+    }, LEAVE_MS)
     return () => window.clearTimeout(id)
   }, [product, index, shown.product.id])
 
   const p = shown.product
+  const [lead, tail] = p.headline
+  const k = p.id
 
   return (
-    <div className={`product-info is-${phase}`} aria-live="polite">
-      <div className="product-info__eyebrow">
-        <span className="product-info__index">{String(shown.index + 1).padStart(2, '0')}</span>
-        <span className="product-info__rule" aria-hidden="true" />
-        <span>{p.category}</span>
+    <div className={`product-info${leaving ? ' is-leaving' : ''}`}>
+      <div className="product-info__top">
+        <p className="product-info__eyebrow">
+          <span className="product-info__mask">
+            <span key={`${k}-n`} className="product-info__rise" style={{ '--d': '0s' }}>
+              {pad(shown.index + 1)} <span className="product-info__slash">/</span> {pad(total)}
+            </span>
+          </span>
+          <span className="product-info__rule" aria-hidden="true" />
+          <span className="product-info__mask">
+            <span key={`${k}-c`} className="product-info__rise product-info__category" style={{ '--d': '0.04s' }}>
+              {p.category}
+            </span>
+          </span>
+        </p>
+
+        <h1 className="product-info__title" aria-live="polite">
+          <span className="product-info__mask product-info__mask--title">
+            <span key={`${k}-a`} className="product-info__rise product-info__lead" style={{ '--d': '0.08s' }}>
+              {lead}
+            </span>
+          </span>
+          <span className="product-info__mask product-info__mask--title">
+            <span key={`${k}-b`} className="product-info__rise product-info__tail" style={{ '--d': '0.16s' }}>
+              {tail}
+            </span>
+          </span>
+        </h1>
       </div>
 
-      <h1 className="product-info__name">{p.name}</h1>
-      <p className="product-info__tagline">{p.tagline}</p>
-      <p className="product-info__desc">{p.description}</p>
-
-      <dl className="product-info__details">
-        {p.details.map((d) => (
-          <div className="product-info__row" key={d.label}>
-            <dt>{d.label}</dt>
-            <dd>{d.value}</dd>
-          </div>
-        ))}
-      </dl>
-
-      <p className="product-info__price">{p.price}</p>
+      <div className="product-info__actions">
+        <a href="#shop" className="product-info__cta" onClick={(e) => e.preventDefault()}>
+          <span className="product-info__mask">
+            <span key={`${k}-s`} className="product-info__rise" style={{ '--d': '0.22s' }}>
+              {p.cta}
+            </span>
+          </span>
+          <span className="product-info__cta-icon">
+            <ArrowRight />
+          </span>
+        </a>
+        <a href="#categories" className="product-info__browse" onClick={(e) => e.preventDefault()}>
+          Browse all {total} categories
+        </a>
+      </div>
     </div>
   )
 }

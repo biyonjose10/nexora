@@ -1,13 +1,13 @@
-/* Announcement bar: thin strip on the page background, divider underneath. */
+/* Announcement bar: transparent strip above the header, hairline underneath. */
 .announce {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  height: 38px;
-  /* equal padding both sides keeps the text centred and clear of the close button */
-  padding: 0 calc(var(--page-pad) + 32px);
+  height: var(--announce-h);
+  /* equal padding both sides keeps the message centred and clear of the close button */
+  padding: 0 calc(var(--page-pad) + 40px);
   opacity: 1;
   transition:
     height 0.35s var(--ease),
@@ -21,7 +21,7 @@
   right: 0;
   bottom: 0;
   height: 1px;
-  background: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.13);
   pointer-events: none;
 }
 
@@ -31,42 +31,71 @@
   overflow: hidden; /* only while collapsing, so focus rings are never clipped otherwise */
 }
 
+/* Dot + text travel together, so the pair is what gets centred. */
+.announce__msg {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+}
+
+.announce__dot {
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--lavender);
+  box-shadow: 0 0 6px 1px color-mix(in srgb, var(--lavender) 50%, transparent);
+  animation: announce-pulse 2.8s ease-in-out infinite;
+}
+
+@keyframes announce-pulse {
+  0%,
+  100% {
+    opacity: 0.85;
+    box-shadow: 0 0 4px 0 color-mix(in srgb, var(--lavender) 35%, transparent);
+  }
+  50% {
+    opacity: 1;
+    box-shadow: 0 0 10px 2px color-mix(in srgb, var(--lavender) 65%, transparent);
+  }
+}
+
 .announce__text {
   margin: 0;
   min-width: 0;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-  padding-left: 0.2em; /* balances the trailing letter-spacing so the text sits truly centred */
-  font-size: 11.5px;
-  font-weight: 500;
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  font-weight: 600;
   line-height: 1.4;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: rgba(245, 245, 247, 0.6);
+  letter-spacing: 0.01em;
+  color: color-mix(in srgb, var(--text) 86%, transparent);
 }
 
 .announce__close {
   position: absolute;
   top: 50%;
-  right: calc(var(--page-pad) - 8px); /* icon edge lines up with the page padding */
+  right: var(--page-pad);
   display: grid;
   place-items: center;
   width: 28px;
   height: 28px;
   margin-top: -14px;
   border-radius: 50%;
-  color: rgba(245, 245, 247, 0.62);
+  color: var(--text-faint);
   transition: color 0.25s ease;
 }
 
 .announce__close svg {
-  transition: transform 0.3s var(--ease-out);
+  transition: transform 0.35s var(--ease-out);
 }
 
 .announce__close:hover,
 .announce__close:focus-visible {
-  color: #fff;
+  color: var(--text);
 }
 
 .announce__close:hover svg,
@@ -74,15 +103,13 @@
   transform: rotate(90deg);
 }
 
-@media (max-width: 860px) {
-  .announce__text {
-    font-size: 10.5px;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .announce,
   .announce__close svg {
     transition-duration: 0.01s;
+  }
+
+  .announce__dot {
+    animation: none;
   }
 }

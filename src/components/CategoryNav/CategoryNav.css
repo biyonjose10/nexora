@@ -1,104 +1,185 @@
-/* Category row under the header: six links on one baseline, "drag the ring" hint at the right. */
+/* Category row along the bottom of the first screen: six columns that follow the 3D ring,
+   the "drag the ring" hint and the scroll cue at the right. Measured at 1440 x 900. */
 .category-nav {
-  position: relative; /* paints above the header glow that spills down */
+  --catnav-col: clamp(120px, 11.8vw, 190px); /* one column = its track + the gap after it */
+  --catnav-gap: 22px;
+  --catnav-duration: 5000ms;                 /* set inline from the `duration` prop */
+  position: relative;
+  z-index: 3;
   display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 32px;
   flex-shrink: 0;
-  padding: 18px var(--page-pad) 14px;
+  height: var(--catnav-h);
+  padding: 0 var(--page-pad);
+  background: transparent;
 }
 
 .category-nav__list {
   display: flex;
-  align-items: flex-end; /* names share a baseline; numbers sit above their names */
-  gap: 40px;
+  flex: none;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.category-nav__item {
-  flex-shrink: 0;
+.category-nav__entry {
+  display: flex;
+  flex: none;
+  width: var(--catnav-col);
 }
 
-.category-nav__link {
+/* Line boxes are sized so the number's baseline sits 29px and the name's 56px below the track
+   (y 861 / 888 at 1440 x 900). */
+.category-nav__item {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 4px;
+  width: calc(100% - var(--catnav-gap)); /* covers its track, not the gap after it */
+  padding-top: 19px;
+  text-align: left;
   border-radius: 4px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.category-nav__track {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.12);
+  transition: background-color 0.35s ease;
+}
+
+/* Countdown fill: reveals a lavender-to-cream gradient left to right over one cycle. */
+.category-nav__fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--lavender), var(--cream));
+  animation: category-nav-fill var(--catnav-duration) linear both;
+  transition: opacity 0.4s var(--ease-out);
+}
+
+.category-nav.is-paused .category-nav__fill,
+.category-nav__fill.is-leaving {
+  animation-play-state: paused;
+}
+
+/* The column that just lost focus: freeze where it was and fade out. */
+.category-nav__fill.is-leaving {
+  opacity: 0;
+}
+
+@keyframes category-nav-fill {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
 }
 
 .category-nav__num {
-  font-size: 11px;
-  font-variant-numeric: tabular-nums;
-  line-height: 1;
-  letter-spacing: 0.1em;
-  color: var(--text-faint);
-  transition: color 0.25s ease;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 12px;
+  letter-spacing: 0.06em;
+  color: rgba(243, 238, 227, 0.42);
+  transition: color 0.35s ease;
 }
 
 .category-nav__name {
-  font-size: 14px;
+  margin-top: 9px;
+  font-size: 16px;
   font-weight: 500;
   line-height: 20px;
-  color: var(--text-muted);
+  color: rgba(243, 238, 227, 0.55);
   white-space: nowrap;
-  transition: color 0.25s ease;
+  transition: color 0.35s ease;
 }
 
-.category-nav__link:hover .category-nav__name,
-.category-nav__link:focus-visible .category-nav__name {
-  color: #fff;
+.category-nav__item.is-active .category-nav__num {
+  font-weight: 700;
+  color: var(--cream);
 }
 
-.category-nav__link:hover .category-nav__num,
-.category-nav__link:focus-visible .category-nav__num {
-  color: var(--purple);
+.category-nav__item.is-active .category-nav__name {
+  color: var(--text);
 }
 
+.category-nav__item:not(.is-active):is(:hover, :focus-visible) .category-nav__num {
+  color: var(--lavender);
+}
+
+.category-nav__item:not(.is-active):is(:hover, :focus-visible) .category-nav__name {
+  color: var(--text);
+}
+
+.category-nav__item:not(.is-active):is(:hover, :focus-visible) .category-nav__track {
+  background-color: rgba(255, 255, 255, 0.28);
+}
+
+/* Shares the names' baseline; its text ends 90px before the scroll divider (x 1250 at 1440). */
 .category-nav__hint {
   display: flex;
   align-items: center;
-  gap: 8px;
-  flex-shrink: 0;
-  margin: 0 0 1px; /* lines the small caps up with the names' baseline */
+  gap: 10px;
+  flex: none;
+  align-self: flex-end;
+  margin: 0 90px 8px auto;
+  font-family: var(--font-mono);
   font-size: 11px;
+  font-weight: 600;
   line-height: 16px;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--text-faint);
+  color: rgba(243, 238, 227, 0.5);
   white-space: nowrap;
+  user-select: none;
 }
 
 .category-nav__hint-icon {
-  flex-shrink: 0;
-  color: rgba(245, 245, 247, 0.55);
+  flex: none;
 }
 
 .category-nav__hint-text {
-  margin-right: -0.24em; /* drop the trailing letter-spacing so it ends on the page edge */
+  margin-right: -0.22em; /* drop the trailing letter-spacing */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .category-nav__fill {
+    animation: none;
+  }
+}
+
+/* Below the 1280-1920 target range: drop the hint first, then let the columns scroll. */
+@media (max-width: 1199px) {
+  .category-nav__hint {
+    display: none;
+  }
+
+  .category-nav > .scroll-indicator {
+    margin-left: auto;
+  }
 }
 
 @media (max-width: 860px) {
   .category-nav__list {
-    flex: 1;
+    flex: 1 1 auto;
     min-width: 0;
-    gap: 28px;
     overflow-x: auto;
     scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-    /* room for focus rings inside the scroller */
-    margin: -6px -4px;
-    padding: 6px 4px;
   }
 
   .category-nav__list::-webkit-scrollbar {
     display: none;
   }
 
-  .category-nav__hint {
+  .category-nav > .scroll-indicator {
     display: none;
   }
 }

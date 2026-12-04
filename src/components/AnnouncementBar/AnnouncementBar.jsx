@@ -28,9 +28,12 @@ export default function AnnouncementBar() {
       className={`announce${closing ? ' is-closing' : ''}`}
       onTransitionEnd={handleTransitionEnd}
     >
-      <p className="announce__text">
-        Welcome to NEXORA - UI Reverse Engineering Challenge. Good luck!
-      </p>
+      <div className="announce__msg">
+        <span className="announce__dot" aria-hidden="true" />
+        <p className="announce__text">
+          Welcome to NEXORA &mdash; UI Reverse Engineering Challenge. Good luck!
+        </p>
+      </div>
       <button
         type="button"
         className="announce__close"

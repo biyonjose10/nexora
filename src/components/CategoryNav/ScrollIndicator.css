@@ -1,59 +1,77 @@
-/* "SCROLL" cue pinned to the bottom-right of the first screen. */
+/* "SCROLL" cue inside the category row: a full-height 1px divider (x 1341 at 1440) with a small
+   cream dot travelling down it, and the label to its right, sitting higher than the names
+   (baseline y 877). */
 .scroll-indicator {
-  position: absolute;
-  right: var(--page-pad);
-  bottom: 28px;
-  z-index: 5;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
+  position: relative;
+  flex: none;
+  align-self: stretch;
+  width: 75px;
+  padding: 33px 0 0 16px;
   pointer-events: none;
 }
 
-.scroll-indicator__label {
-  padding-left: 0.3em; /* balances the trailing letter-spacing so the line sits under the word's centre */
-  font-size: 11px;
-  line-height: 1;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: var(--text-faint);
-}
-
 .scroll-indicator__line {
-  position: relative;
-  display: block;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
   width: 1px;
-  height: 36px;
-  overflow: hidden;
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.1);
 }
 
-/* bright segment that slides down the track */
-.scroll-indicator__line::after {
-  content: "";
+/* Full-height carrier with the dot pinned to its bottom: sliding it from -100% to 0 moves the
+   dot from the top of the divider to the bottom with transforms only. */
+.scroll-indicator__runner {
   position: absolute;
   top: 0;
   left: 0;
-  width: 100%;
-  height: 40%;
-  background: linear-gradient(to bottom, rgba(245, 245, 247, 0), rgba(245, 245, 247, 0.85));
-  transform: translateY(-100%);
-  animation: scroll-indicator-travel 2s var(--ease) infinite;
+  width: 1px;
+  height: 100%;
+  animation: scroll-indicator-run 2s var(--ease) infinite;
 }
 
-@keyframes scroll-indicator-travel {
+.scroll-indicator__runner::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: -1px;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--cream);
+  box-shadow: 0 0 6px rgba(240, 233, 216, 0.5);
+}
+
+@keyframes scroll-indicator-run {
   0% {
     transform: translateY(-100%);
+    opacity: 0;
+  }
+  20%,
+  80% {
+    opacity: 1;
   }
   100% {
-    transform: translateY(250%);
+    transform: translateY(0);
+    opacity: 0;
   }
+}
+
+.scroll-indicator__label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(243, 238, 227, 0.5);
+  white-space: nowrap;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .scroll-indicator__line::after {
+  .scroll-indicator__runner {
     animation: none;
-    transform: translateY(75%);
+    transform: translateY(-40%);
   }
 }

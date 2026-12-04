@@ -3,11 +3,14 @@ import ProductCard from './ProductCard.jsx'
 import './RingShowcase.css'
 
 // Feel knobs
-const DRAG_DEG_PER_PX = 0.28 // ~215px of drag moves the ring by one card
+const DRAG_DEG_PER_PX = 0.22 // ~270px of drag moves the ring by one card
 const DRAG_THRESHOLD = 4 // px of movement before a press counts as a drag
-const TILT_MAX_X = 10 // deg, lean up/down
-const TILT_MAX_Y = 14 // deg, turn left/right
+const TILT_MAX_X = 9 // deg, lean up/down
+const TILT_MAX_Y = 13 // deg, turn left/right
 const TILT_EASE = 0.09 // share of the gap closed per 60fps frame (lower = softer)
+// Where the front card sits in the hero box (keep in step with RingShowcase.css)
+const CARD_CX = 0.639
+const CARD_CY = 0.434
 
 const mod = (n, m) => ((n % m) + m) % m
 const clamp1 = (v) => Math.min(1, Math.max(-1, v))
@@ -17,7 +20,8 @@ export default function RingShowcase({ products, step, onStepChange, onHoverChan
   const stepDeg = 360 / count
   const active = mod(step, count)
 
-  const containerRef = useRef(null)
+  const layerRef = useRef(null)
+  const hitRef = useRef(null)
   const ringRef = useRef(null)
   const tiltEls = useRef([])
   const dragRef = useRef(null)
@@ -72,7 +76,7 @@ export default function RingShowcase({ products, step, onStepChange, onHoverChan
     kickTilt()
   }
 
-  // ---- Pointer handling: hover pause, tilt, drag ----
+  // ---- Pointer handling on the hit area: hover pause, tilt, drag ----
   const handlePointerEnter = (e) => {
     if (e.pointerType === 'mouse') onHoverChange(true)
   }
@@ -95,7 +99,8 @@ export default function RingShowcase({ products, step, onStepChange, onHoverChan
       if (!d.moved) {
         if (Math.abs(dx) < DRAG_THRESHOLD) return
         d.moved = true
-        containerRef.current.setPointerCapture(e.pointerId)
+        hitRef.current.setPointerCapture(e.pointerId)
+        hitRef.current.classList.add('is-dragging')
         ringRef.current.classList.add('is-dragging')
         onDragChange(true)
         setTiltTarget(0, 0)
@@ -108,9 +113,9 @@ export default function RingShowcase({ products, step, onStepChange, onHoverChan
     }
 
     if (e.pointerType !== 'mouse') return
-    const rect = containerRef.current.getBoundingClientRect()
-    const nx = clamp1(((e.clientX - rect.left) / rect.width) * 2 - 1)
-    const ny = clamp1(((e.clientY - rect.top) / rect.height) * 2 - 1)
+    const rect = layerRef.current.getBoundingClientRect()
+    const nx = clamp1((e.clientX - (rect.left + rect.width * CARD_CX)) / (rect.width * 0.26))
+    const ny = clamp1((e.clientY - (rect.top + rect.height * CARD_CY)) / (rect.height * 0.4))
     // Cursor on the right -> the card turns its face to the left (and vice versa).
     // Cursor at the top -> the top edge leans toward the viewer (and vice versa).
     setTiltTarget(ny * TILT_MAX_X, -nx * TILT_MAX_Y)
@@ -124,6 +129,7 @@ export default function RingShowcase({ products, step, onStepChange, onHoverChan
     const finalStep = Math.round(-d.rot / stepDeg)
     const ring = ringRef.current
     ring.classList.remove('is-dragging')
+    hitRef.current.classList.remove('is-dragging')
     // Set it directly too: if we snap back to the same card React sees no change to write.
     ring.style.setProperty('--rot', `${-finalStep * stepDeg}deg`)
     setDragStep(null)
@@ -134,39 +140,44 @@ export default function RingShowcase({ products, step, onStepChange, onHoverChan
   const shownActive = mod(dragStep ?? step, count)
 
   return (
-    <div
-      className="hero__showcase"
-      ref={containerRef}
-      onPointerEnter={handlePointerEnter}
-      onPointerLeave={handlePointerLeave}
-      onPointerDown={handlePointerDown}
-      onPointerMove={handlePointerMove}
-      onPointerUp={endDrag}
-      onPointerCancel={endDrag}
-      onLostPointerCapture={endDrag}
-      aria-roledescription="carousel"
-      aria-label="Product showcase. Drag to spin the ring."
-    >
-      <div className="ring-stage">
-        <div
-          className="ring"
-          ref={ringRef}
-          style={{ '--rot': `${-step * stepDeg}deg`, '--step': `${stepDeg}deg` }}
-        >
-          <div className="ring__floor" aria-hidden="true" />
-          {products.map((p, i) => (
-            <ProductCard
-              key={p.id}
-              product={p}
-              index={i}
-              distance={Math.min(mod(i - shownActive, count), mod(shownActive - i, count))}
-              tiltRef={(el) => {
-                tiltEls.current[i] = el
-              }}
-            />
-          ))}
+    <>
+      <div className="hero__ring-layer" ref={layerRef} aria-hidden="true">
+        <div className="ring-stage">
+          <div className="ring-floor" />
+          <div
+            className="ring"
+            ref={ringRef}
+            style={{ '--rot': `${-step * stepDeg}deg`, '--step': `${stepDeg}deg` }}
+          >
+            {products.map((p, i) => (
+              <ProductCard
+                key={p.id}
+                product={p}
+                index={i}
+                distance={Math.min(mod(i - shownActive, count), mod(shownActive - i, count))}
+                tiltRef={(el) => {
+                  tiltEls.current[i] = el
+                }}
+              />
+            ))}
+          </div>
         </div>
       </div>
-    </div>
+
+      <div
+        className="ring-hit"
+        ref={hitRef}
+        onPointerEnter={handlePointerEnter}
+        onPointerLeave={handlePointerLeave}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={endDrag}
+        onPointerCancel={endDrag}
+        onLostPointerCapture={endDrag}
+        role="region"
+        aria-roledescription="carousel"
+        aria-label={`Product showcase, showing ${products[active].name}. Drag to spin the ring.`}
+      />
+    </>
   )
 }

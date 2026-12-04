@@ -1,9 +1,11 @@
 // The six products in the hero ring, in category order.
-// Copy is placeholder until sir sends the reference text.
+// headline + cta drive the hero's left panel; the rest is kept for later sections.
 export const products = [
   {
     id: 'aether-x1',
     category: 'Smartphones',
+    headline: ['Pocket-sized', 'flagships'], // bold sans line, then italic serif line
+    cta: 'Shop smartphones',
     name: 'Aether X1',
     tagline: 'Pro camera. Titanium frame.',
     description:
@@ -14,11 +16,13 @@ export const products = [
       { label: 'Battery', value: '5,000 mAh · 65 W' },
     ],
     price: '$1,099',
-    image: 'https://images.unsplash.com/photo-1519326882834-04c334752f58?w=900&q=80&auto=format&fit=crop',
+    image: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=900&q=80&auto=format&fit=crop',
   },
   {
     id: 'vector-book-16',
     category: 'Laptops',
+    headline: ['Featherweight', 'powerhouses'], // bold sans line, then italic serif line
+    cta: 'Shop laptops',
     name: 'Vector Book 16',
     tagline: 'Studio power, featherweight.',
     description:
@@ -34,6 +38,8 @@ export const products = [
   {
     id: 'halo-max',
     category: 'Headphones',
+    headline: ['Studio-grade', 'silence'], // bold sans line, then italic serif line
+    cta: 'Shop headphones',
     name: 'Halo Max',
     tagline: 'Silence, perfected.',
     description:
@@ -49,6 +55,8 @@ export const products = [
   {
     id: 'orbit-watch-s',
     category: 'Smartwatches',
+    headline: ['Wrist-worn', 'intelligence'], // bold sans line, then italic serif line
+    cta: 'Shop smartwatches',
     name: 'Orbit Watch S',
     tagline: 'Your health, in orbit.',
     description:
@@ -64,6 +72,8 @@ export const products = [
   {
     id: 'slate-tab-12',
     category: 'Tablets',
+    headline: ['Canvas-ready', 'creativity'], // bold sans line, then italic serif line
+    cta: 'Shop tablets',
     name: 'Slate Tab 12',
     tagline: 'Draw, write, create.',
     description:
@@ -79,6 +89,8 @@ export const products = [
   {
     id: 'flux-buds',
     category: 'Accessories',
+    headline: ['Everyday', 'essentials'], // bold sans line, then italic serif line
+    cta: 'Shop accessories',
     name: 'Flux Buds',
     tagline: 'Pocket-sized, studio-grade.',
     description:

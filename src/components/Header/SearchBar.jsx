@@ -43,7 +43,7 @@ export default function SearchBar() {
       onSubmit={(event) => event.preventDefault()}
       onClick={handleBoxClick}
     >
-      <SearchIcon size={15} className="site-search__icon" />
+      <SearchIcon size={17} strokeWidth={2.1} className="site-search__icon" />
       <input
         ref={inputRef}
         className="site-search__input"

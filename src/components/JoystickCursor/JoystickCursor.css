@@ -1,9 +1,9 @@
-/* Joystick cursor: a solid dot that tracks the mouse 1:1 and a large translucent
-   circle that trails it on a spring (motion lives in JoystickCursor.jsx).
-   Tune the two sizes here. */
+/* Joystick cursor: a small dot that tracks the mouse 1:1 and a thin ring that
+   trails it on a spring (motion lives in JoystickCursor.jsx). The system arrow stays
+   visible, as on the reference. Tune the two sizes here. */
 .joystick-cursor {
-  --cursor-outer: 44px;
-  --cursor-inner: 10px;
+  --cursor-outer: 38px;
+  --cursor-inner: 7px;
 
   position: fixed;
   top: 0;
@@ -33,7 +33,8 @@
   width: var(--cursor-outer);
   height: var(--cursor-outer);
   margin: calc(var(--cursor-outer) / -2) 0 0 calc(var(--cursor-outer) / -2);
-  background: rgba(var(--glow, 139, 92, 246), 0.1);
+  border: 1.25px solid rgba(243, 238, 227, 0.42);
+  background: rgba(var(--glow, 124, 110, 240), 0.06);
 }
 
 .joystick-cursor__inner {
@@ -41,22 +42,14 @@
   width: var(--cursor-inner);
   height: var(--cursor-inner);
   margin: calc(var(--cursor-inner) / -2) 0 0 calc(var(--cursor-inner) / -2);
-  background: var(--purple, #8b5cf6);
-  /* faint light ring + purple glow keep the dot readable on light and dark areas */
+  background: var(--lavender, #aa9fff);
+  /* light ring + soft glow keep the dot readable on light and dark areas */
   box-shadow:
-    0 0 0 1.5px rgba(255, 255, 255, 0.18),
-    0 0 12px rgba(var(--glow, 139, 92, 246), 0.55);
+    0 0 0 1.5px rgba(255, 255, 255, 0.55),
+    0 0 10px rgba(var(--glow, 124, 110, 240), 0.6);
 }
 
 .joystick-cursor.is-visible .joystick-cursor__outer,
 .joystick-cursor.is-visible .joystick-cursor__inner {
   opacity: 1;
-}
-
-/* Hide the system cursor everywhere while the custom one is active. */
-html.has-joystick-cursor,
-html.has-joystick-cursor *,
-html.has-joystick-cursor *::before,
-html.has-joystick-cursor *::after {
-  cursor: none !important;
 }
