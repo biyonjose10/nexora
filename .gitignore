@@ -1,0 +1,7 @@
+node_modules
+dist
+.vercel
+lab.html
+graphify-out
+*.log
+.DS_Store

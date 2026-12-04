@@ -1,0 +1,69 @@
+/* NEXORA design tokens: change the look here, not inside components. */
+:root {
+  /* colour */
+  --bg: #07070c;
+  --bg-elevated: #0e0e16;
+  --glow: 139, 92, 246;            /* the purple as "r, g, b" for rgba(var(--glow), a) */
+  --purple: #8b5cf6;
+  --purple-strong: #7c3aed;
+  --text: #f5f5f7;
+  --text-muted: rgba(245, 245, 247, 0.64);
+  --text-faint: rgba(245, 245, 247, 0.4);
+  --line: rgba(255, 255, 255, 0.1);
+  --line-strong: rgba(255, 255, 255, 0.22);
+  --glass: rgba(255, 255, 255, 0.04);
+  --glass-strong: rgba(255, 255, 255, 0.08);
+
+  /* type */
+  --font-display: "Instrument Serif", "Times New Roman", serif;
+  --font-sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* shape */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  /* layout */
+  --page-pad: clamp(16px, 3vw, 48px);
+  --announce-h: 40px;
+  --header-h: 72px;
+
+  /* motion */
+  --ease: cubic-bezier(0.65, 0, 0.25, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 0.2s;
+  --dur: 0.45s;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 60% 50% at 68% 52%, rgba(var(--glow), 0.16), transparent 70%),
+    radial-gradient(ellipse 40% 40% at 12% 18%, rgba(var(--glow), 0.06), transparent 70%),
+    var(--bg);
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+button, input { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+:focus-visible { outline: 2px solid rgba(var(--glow), 0.8); outline-offset: 3px; }
+
+/* First screen: announcement + header + categories + hero fill the viewport. */
+.first-screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+}
