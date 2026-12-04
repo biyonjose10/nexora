@@ -68,12 +68,12 @@
 /* Depth states: dim the faces, never the card */
 .ring-card--d0 .ring-card__face--front {
   box-shadow:
-    0 0 46px -8px rgba(124, 110, 240, 0.6),
+    0 0 46px -8px color-mix(in srgb, var(--accent) 60%, transparent),
     0 40px 80px -24px rgba(0, 0, 0, 0.85);
 }
 .ring-card--d0 .ring-card__face--front::after {
   border-width: 3px;
-  border-color: rgba(206, 198, 255, 0.92);
+  border-color: color-mix(in srgb, var(--accent) 80%, white);
 }
 .ring-card--d1 .ring-card__face--front {
   filter: brightness(0.82) saturate(0.95);

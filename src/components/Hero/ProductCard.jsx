@@ -24,7 +24,7 @@ function CardMedia({ product, decorative }) {
  */
 export default function ProductCard({ product, index, distance, tiltRef }) {
   return (
-    <div className={`ring-card ring-card--d${distance}`} style={{ '--i': index }}>
+    <div className={`ring-card ring-card--d${distance}`} style={{ '--i': index, '--accent': product.accent }}>
       <div className="ring-card__float">
         <div className="ring-card__tilt" ref={tiltRef}>
           <div className="ring-card__face ring-card__face--front">

@@ -1,3 +1,6 @@
+/* the active product's colour; registered so it can fade between products */
+@property --accent { syntax: '<color>'; inherits: true; initial-value: #7c6ef0; }
+
 /* NEXORA design tokens: change the look here, not inside components. */
 :root {
   /* colour */

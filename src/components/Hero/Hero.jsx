@@ -48,7 +48,7 @@ export default function Hero() {
   }, [])
 
   return (
-    <section className="hero" aria-label="Featured products">
+    <section className="hero" aria-label="Featured products" style={{ '--accent': products[active].accent }}>
       <HeroBackdrop />
 
       <RingShowcase

@@ -4,6 +4,7 @@ export const products = [
   {
     id: 'aether-x1',
     category: 'Smartphones',
+    accent: '#7c6ef0', // card rim, floor glow, CTA arrow, eyebrow
     headline: ['Pocket-sized', 'flagships'], // bold sans line, then italic serif line
     cta: 'Shop smartphones',
     name: 'Aether X1',
@@ -21,6 +22,7 @@ export const products = [
   {
     id: 'vector-book-16',
     category: 'Laptops',
+    accent: '#3fb8e8', // card rim, floor glow, CTA arrow, eyebrow
     headline: ['Featherweight', 'powerhouses'], // bold sans line, then italic serif line
     cta: 'Shop laptops',
     name: 'Vector Book 16',
@@ -38,6 +40,7 @@ export const products = [
   {
     id: 'halo-max',
     category: 'Headphones',
+    accent: '#f08a4b', // card rim, floor glow, CTA arrow, eyebrow
     headline: ['Studio-grade', 'silence'], // bold sans line, then italic serif line
     cta: 'Shop headphones',
     name: 'Halo Max',
@@ -55,6 +58,7 @@ export const products = [
   {
     id: 'orbit-watch-s',
     category: 'Smartwatches',
+    accent: '#34d399', // card rim, floor glow, CTA arrow, eyebrow
     headline: ['Wrist-worn', 'intelligence'], // bold sans line, then italic serif line
     cta: 'Shop smartwatches',
     name: 'Orbit Watch S',
@@ -72,6 +76,7 @@ export const products = [
   {
     id: 'slate-tab-12',
     category: 'Tablets',
+    accent: '#e66fd0', // card rim, floor glow, CTA arrow, eyebrow
     headline: ['Canvas-ready', 'creativity'], // bold sans line, then italic serif line
     cta: 'Shop tablets',
     name: 'Slate Tab 12',
@@ -89,6 +94,7 @@ export const products = [
   {
     id: 'flux-buds',
     category: 'Accessories',
+    accent: '#e8c14a', // card rim, floor glow, CTA arrow, eyebrow
     headline: ['Everyday', 'essentials'], // bold sans line, then italic serif line
     cta: 'Shop accessories',
     name: 'Flux Buds',
