@@ -1,0 +1,24 @@
+.offer { background: var(--paper); padding: 40px var(--page-pad) 120px; }
+.offer__card { position: relative; display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: 40px; padding: clamp(40px, 4.4vw, 70px); border-radius: 28px; overflow: hidden; color: var(--text);
+  background: radial-gradient(60% 90% at 85% 80%, rgba(var(--glow), 0.38), transparent 70%), radial-gradient(50% 70% at 0% 0%, rgba(70, 60, 140, 0.25), transparent 70%), #17151f; }
+.offer__eyebrow { display: flex; align-items: center; gap: 12px; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted); }
+.offer__eyebrow::before { content: ''; width: 26px; height: 1px; background: currentColor; }
+.offer__eyebrow--plain::before { display: none; }
+.offer h2 { margin: 22px 0 18px; font-size: clamp(52px, 5.4vw, 84px); font-weight: 700; letter-spacing: -0.05em; line-height: 0.98; color: var(--cream); }
+.offer h2 em { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.015em; color: #d9c4ef; }
+.offer__copy p { margin: 0; font-size: 14px; color: var(--text-muted); }
+.offer__actions { display: flex; align-items: center; gap: 24px; margin-top: 30px; }
+.offer__code { display: flex; align-items: center; gap: 16px; padding: 6px 6px 6px 18px; border-radius: 999px; border: 1px dashed rgba(243, 238, 227, 0.28); font-family: var(--font-mono); font-size: 14px; font-weight: 600; letter-spacing: 0.22em; transition: border-color 0.3s, background 0.3s; }
+.offer__code:hover { border-color: rgba(243, 238, 227, 0.6); background: rgba(255, 255, 255, 0.04); }
+.offer__code i { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--cream); color: var(--ink); font-style: normal; font-size: 13px; transition: transform 0.4s var(--ease-out), background 0.3s; }
+.offer__code:hover i { transform: rotate(-10deg) scale(1.06); }
+.offer__code.is-copied i { background: var(--purple); color: #fff; }
+.offer__shop { position: relative; font-size: 13px; font-weight: 600; }
+.offer__shop::after { content: ''; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform 0.4s var(--ease-out); }
+.offer__shop:hover::after { transform: scaleX(1); transform-origin: left; }
+.offer__timer { padding-left: clamp(30px, 3vw, 50px); border-left: 1px solid rgba(255, 255, 255, 0.1); }
+.offer__digits { display: flex; gap: clamp(24px, 3vw, 48px); margin-top: 18px; }
+.offer__digits div { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.offer__digits b { font-size: clamp(44px, 4.2vw, 66px); font-weight: 700; letter-spacing: -0.04em; line-height: 1; color: var(--cream); font-variant-numeric: tabular-nums; animation: offer-tick 0.45s var(--ease-out); }
+.offer__digits small { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted); }
+@keyframes offer-tick { from { opacity: 0.2; transform: translateY(-8px); } }

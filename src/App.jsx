@@ -5,6 +5,9 @@ import JoystickCursor from './components/JoystickCursor/JoystickCursor.jsx'
 import Manifesto from './components/Sections/Manifesto.jsx'
 import Aisles from './components/Sections/Aisles.jsx'
 import Picks from './components/Sections/Picks.jsx'
+import Spotlight from './components/Sections/Spotlight.jsx'
+import Perks from './components/Sections/Perks.jsx'
+import Offer from './components/Sections/Offer.jsx'
 
 export default function App() {
   return (
@@ -21,6 +24,9 @@ export default function App() {
       <Manifesto />
       <Aisles />
       <Picks />
+      <Spotlight />
+      <Perks />
+      <Offer />
     </>
   )
 }

@@ -1,3 +1,10 @@
+/* Front/side changes fade these numbers, never the colours themselves, so rims and glow
+   follow the accent frame by frame in step with the floor (a colour transition would lag). */
+@property --rim-tint { syntax: '<percentage>'; inherits: false; initial-value: 100%; }
+@property --rim-alpha { syntax: '<percentage>'; inherits: false; initial-value: 70%; }
+@property --glow-a { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
+@property --shade { syntax: '<number>'; inherits: false; initial-value: 0.75; }
+
 .ring-card {
   position: absolute;
   width: var(--w);
@@ -43,10 +50,13 @@
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   background: #17151f;
-  box-shadow: 0 30px 60px -22px rgba(0, 0, 0, 0.75);
+  box-shadow:
+    0 0 46px -8px color-mix(in srgb, var(--accent) var(--glow-a), transparent),
+    0 36px 72px -23px rgba(0, 0, 0, var(--shade));
   transition:
     filter 0.8s var(--ease),
-    box-shadow 0.8s var(--ease);
+    --glow-a 0.8s var(--ease),
+    --shade 0.8s var(--ease);
 }
 /* Rim drawn on top of the photo, so changing it never moves the image */
 .ring-card__face::after {
@@ -55,9 +65,10 @@
   inset: 0;
   z-index: 4;
   border-radius: inherit;
-  border: 3px solid color-mix(in srgb, var(--accent) 70%, transparent); /* every card takes the front product's colour */
+  /* every card takes the front product's colour */
+  border: 3px solid color-mix(in srgb, color-mix(in srgb, var(--accent) var(--rim-tint), white) var(--rim-alpha), transparent);
   pointer-events: none;
-  transition: border-color 0.8s var(--ease), border-width 0.8s var(--ease);
+  transition: --rim-tint 0.8s var(--ease), --rim-alpha 0.8s var(--ease), border-width 0.8s var(--ease);
 }
 
 .ring-card__face--back {
@@ -67,13 +78,13 @@
 
 /* Depth states: dim the faces, never the card */
 .ring-card--d0 .ring-card__face--front {
-  box-shadow:
-    0 0 46px -8px color-mix(in srgb, var(--accent) 60%, transparent),
-    0 40px 80px -24px rgba(0, 0, 0, 0.85);
+  --glow-a: 60%;
+  --shade: 0.85;
 }
 .ring-card--d0 .ring-card__face--front::after {
   border-width: 3.5px;
-  border-color: color-mix(in srgb, var(--accent) 80%, white);
+  --rim-tint: 80%;
+  --rim-alpha: 100%;
 }
 .ring-card--d1 .ring-card__face--front {
   filter: brightness(0.82) saturate(0.95);

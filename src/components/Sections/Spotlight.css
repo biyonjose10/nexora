@@ -1,0 +1,33 @@
+.spotlight { position: relative; height: 320vh; background: var(--bg); color: var(--text); }
+.spotlight__pin { position: sticky; top: 0; height: 100vh; display: grid; grid-template-columns: minmax(260px, 24vw) 1fr; align-items: center; gap: 2vw; padding: 0 0 0 var(--page-pad); overflow: hidden; }
+.spotlight__intro { align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; padding: 16vh 0 22vh; }
+.spotlight__eyebrow { display: flex; align-items: center; gap: 12px; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted); }
+.spotlight__eyebrow::before { content: ''; width: 26px; height: 1px; background: currentColor; }
+.spotlight__intro h2 { margin: 18px 0 auto; font-size: clamp(44px, 4.6vw, 72px); font-weight: 700; letter-spacing: -0.05em; line-height: 0.98; color: var(--cream); }
+.spotlight__intro em { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.01em; color: #c8b2e8; }
+.spotlight__intro p { margin: 0; max-width: 260px; font-size: 14px; line-height: 1.55; color: var(--text-muted); }
+
+.spotlight__view { min-width: 0; overflow: visible; } /* min-width 0: else the grid column grows to the whole card row and nothing slides */
+.spotlight__track { position: relative; display: flex; gap: 18px; will-change: transform; padding-right: var(--page-pad); }
+
+.spot-card { position: relative; flex: 0 0 clamp(300px, 30vw, 460px); aspect-ratio: 1 / 0.92; border-radius: 22px; overflow: hidden; isolation: isolate; cursor: none; background: #1c1712; }
+.spot-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: sepia(0.55) saturate(1.1) brightness(0.78); transition: transform 0.9s var(--ease-out), filter 0.6s ease; }
+.spot-card::after { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(20, 14, 8, 0.15) 20%, rgba(14, 10, 6, 0.86) 100%); }
+.spot-card:hover img { transform: scale(1.05); filter: sepia(0.35) saturate(1.15) brightness(0.88); }
+.spot-card__num { position: absolute; top: 20px; left: 22px; z-index: 2; font-family: var(--font-mono); font-size: 10px; opacity: 0.7; }
+.spot-card__cat { position: absolute; top: 16px; right: 16px; z-index: 2; padding: 6px 11px; border-radius: 999px; background: rgba(240, 233, 216, 0.16); backdrop-filter: blur(8px); font-family: var(--font-mono); font-size: 9px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+.spot-card__body { position: absolute; left: 22px; right: 22px; bottom: 22px; z-index: 2; display: flex; flex-direction: column; gap: 10px; }
+.spot-card__brand { font-family: var(--font-mono); font-size: 9px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.8; }
+.spot-card__name { font-size: clamp(26px, 2.4vw, 38px); font-weight: 700; letter-spacing: -0.045em; line-height: 1; color: var(--cream); transition: transform 0.5s var(--ease-out); }
+.spot-card:hover .spot-card__name { transform: translateX(5px); }
+.spot-card__specs { display: flex; flex-wrap: wrap; gap: 6px; }
+.spot-card__specs span { padding: 6px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.12); font-size: 10.5px; color: rgba(243, 238, 227, 0.85); white-space: nowrap; }
+.spot-card__foot { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }
+.spot-card__price { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
+.spot-card__go { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--cream); color: var(--ink); font-size: 13px; transition: transform 0.4s var(--ease-out); }
+.spot-card:hover .spot-card__go { transform: rotate(45deg); }
+.spot-card__open { position: absolute; left: var(--mx, 50%); top: var(--my, 50%); z-index: 3; display: grid; place-items: center; width: 70px; height: 70px; margin: -35px 0 0 -35px; border-radius: 50%; background: rgba(124, 110, 240, 0.92); font-family: var(--font-mono); font-size: 9px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; transform: scale(0); transition: transform 0.35s var(--ease-out); pointer-events: none; }
+.spot-card:hover .spot-card__open { transform: scale(1); }
+
+.spotlight__progress { position: absolute; left: var(--page-pad); right: var(--page-pad); bottom: 9vh; height: 1px; background: rgba(255, 255, 255, 0.12); }
+.spotlight__progress span { position: absolute; inset: 0; transform-origin: left; transform: scaleX(0); background: linear-gradient(90deg, var(--purple), var(--cream)); }
