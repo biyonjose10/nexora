@@ -1,0 +1,99 @@
+.product-info {
+  max-width: 430px;
+}
+
+/* Smooth swap: children fade/slide out together, then back in one after another. */
+.product-info > * {
+  transition:
+    opacity 0.45s var(--ease-out),
+    transform 0.6s var(--ease-out);
+}
+.product-info.is-out > * {
+  opacity: 0;
+  transform: translateY(-10px);
+  transition-duration: 0.22s;
+  transition-delay: 0s;
+}
+.product-info.is-in > *:nth-child(1) { transition-delay: 0s; }
+.product-info.is-in > *:nth-child(2) { transition-delay: 0.05s; }
+.product-info.is-in > *:nth-child(3) { transition-delay: 0.1s; }
+.product-info.is-in > *:nth-child(4) { transition-delay: 0.15s; }
+.product-info.is-in > *:nth-child(5) { transition-delay: 0.2s; }
+.product-info.is-in > *:nth-child(6) { transition-delay: 0.25s; }
+
+.product-info__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.product-info__index {
+  color: var(--purple);
+  font-variant-numeric: tabular-nums;
+}
+.product-info__rule {
+  width: 36px;
+  height: 1px;
+  background: var(--line-strong);
+}
+
+.product-info__name {
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(46px, 5vw, 78px);
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+}
+
+.product-info__tagline {
+  margin: 0 0 14px;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.product-info__desc {
+  margin: 0 0 28px;
+  max-width: 38ch;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+.product-info__details {
+  margin: 0 0 26px;
+  border-top: 1px solid var(--line);
+}
+.product-info__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.product-info__row dt {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+.product-info__row dd {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--text);
+  text-align: right;
+}
+
+.product-info__price {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}

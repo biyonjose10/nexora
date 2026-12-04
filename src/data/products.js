@@ -14,7 +14,7 @@ export const products = [
       { label: 'Battery', value: '5,000 mAh · 65 W' },
     ],
     price: '$1,099',
-    image: '',
+    image: 'https://images.unsplash.com/photo-1519326882834-04c334752f58?w=900&q=80&auto=format&fit=crop',
   },
   {
     id: 'vector-book-16',
@@ -29,7 +29,7 @@ export const products = [
       { label: 'Battery', value: 'Up to 22 hours' },
     ],
     price: '$1,899',
-    image: '',
+    image: 'https://images.unsplash.com/photo-1588053631229-d04fd47cf0ad?w=900&q=80&auto=format&fit=crop',
   },
   {
     id: 'halo-max',
@@ -44,7 +44,7 @@ export const products = [
       { label: 'Audio', value: 'Spatial · Hi-Res' },
     ],
     price: '$449',
-    image: '',
+    image: 'https://images.unsplash.com/photo-1599669454699-248893623440?w=900&q=80&auto=format&fit=crop',
   },
   {
     id: 'orbit-watch-s',
@@ -59,7 +59,7 @@ export const products = [
       { label: 'Battery', value: '7 days' },
     ],
     price: '$499',
-    image: '',
+    image: 'https://images.unsplash.com/photo-1523395451704-22c6fb0522cf?w=900&q=80&auto=format&fit=crop',
   },
   {
     id: 'slate-tab-12',
@@ -74,21 +74,21 @@ export const products = [
       { label: 'Audio', value: 'Quad speakers' },
     ],
     price: '$799',
-    image: '',
+    image: 'https://images.pexels.com/photos/35457070/pexels-photo-35457070.jpeg?auto=compress&cs=tinysrgb&w=900',
   },
   {
-    id: 'flux-dock',
+    id: 'flux-buds',
     category: 'Accessories',
-    name: 'Flux Dock',
-    tagline: 'One dock. Every device.',
+    name: 'Flux Buds',
+    tagline: 'Pocket-sized, studio-grade.',
     description:
-      'A 3-in-1 magnetic charging dock that powers your phone, watch and earbuds at once, with a soft ambient glow.',
+      'Featherweight in-ear monitors with dual dynamic drivers, a tangle-free braided cable and an in-line remote for calls and music.',
     details: [
-      { label: 'Output', value: '65 W total' },
-      { label: 'Charging', value: '3 devices at once' },
-      { label: 'Finish', value: 'Anodised aluminium' },
+      { label: 'Drivers', value: 'Dual dynamic · 10 mm' },
+      { label: 'Cable', value: '1.2 m braided' },
+      { label: 'Weight', value: '4 g per bud' },
     ],
-    price: '$129',
-    image: '',
+    price: '$79',
+    image: 'https://images.unsplash.com/photo-1584947113970-7d730f565515?w=900&q=80&auto=format&fit=crop',
   },
 ]

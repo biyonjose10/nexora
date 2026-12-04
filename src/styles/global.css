@@ -41,6 +41,7 @@ html, body { margin: 0; padding: 0; }
 
 body {
   min-height: 100vh;
+  overflow-x: hidden; /* the 3D ring may reach past the viewport edge */
   background:
     radial-gradient(ellipse 60% 50% at 68% 52%, rgba(var(--glow), 0.16), transparent 70%),
     radial-gradient(ellipse 40% 40% at 12% 18%, rgba(var(--glow), 0.06), transparent 70%),
