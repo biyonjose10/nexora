@@ -10,6 +10,8 @@
   --cream: #f0e9d8;                /* headline, logo tile, Sign in, primary button */
   --cream-hover: #fbf6ea;
   --cream-ink: #15141c;            /* text on cream */
+  --paper: #f3efe6;                /* light background of the scroll sections */
+  --ink: #15141c;
   --text: #f3eee3;
   --text-muted: rgba(243, 238, 227, 0.62);
   --text-faint: rgba(243, 238, 227, 0.4);

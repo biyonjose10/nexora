@@ -2,6 +2,9 @@ import AnnouncementBar from './components/AnnouncementBar/AnnouncementBar.jsx'
 import Header from './components/Header/Header.jsx'
 import Hero from './components/Hero/Hero.jsx'
 import JoystickCursor from './components/JoystickCursor/JoystickCursor.jsx'
+import Manifesto from './components/Sections/Manifesto.jsx'
+import Aisles from './components/Sections/Aisles.jsx'
+import Picks from './components/Sections/Picks.jsx'
 
 export default function App() {
   return (
@@ -15,7 +18,9 @@ export default function App() {
         <Hero />
       </div>
 
-      {/* Later sections go below, one component each. */}
+      <Manifesto />
+      <Aisles />
+      <Picks />
     </>
   )
 }
