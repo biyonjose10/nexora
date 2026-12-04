@@ -48,13 +48,16 @@
 .hero-dust__mote {
   position: absolute; width: var(--s); height: var(--s); border-radius: 50%;
   background: rgba(230, 224, 255, 0.9); box-shadow: 0 0 6px rgba(170, 159, 255, 0.8);
-  opacity: 0; animation: hero-dust-drift var(--t) ease-in-out infinite; animation-delay: var(--d);
+  opacity: 0; animation: hero-dust-drift calc(var(--t) * 0.75) ease-in-out infinite; animation-delay: var(--d);
 }
 @keyframes hero-dust-drift {
-  0% { opacity: 0; transform: translate(0, 0); }
-  20% { opacity: 0.7; }
-  50% { transform: translate(calc(var(--dx) * 0.6), calc(var(--dy) * 0.4)); }
-  80% { opacity: 0.5; }
-  100% { opacity: 0; transform: translate(var(--dx), var(--dy)); }
+  0%   { opacity: 0;   transform: translate(0, 0); }
+  10%  { opacity: 0.8; }
+  25%  { transform: translate(calc(var(--dx) * 2.4), calc(var(--dy) * 0.8)); }
+  50%  { opacity: 0.6; transform: translate(calc(var(--dx) * 1.2), calc(var(--dy) * 2.6)); }
+  75%  { opacity: 0.85; transform: translate(calc(var(--dx) * -1.6), calc(var(--dy) * 1.4)); }
+  90%  { opacity: 0.7; }
+  100% { opacity: 0;   transform: translate(0, 0); }
 }
+
 @media (prefers-reduced-motion: reduce) { .hero-dust { display: none; } }
