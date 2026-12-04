@@ -27,8 +27,6 @@
 .footer__col a { position: relative; display: inline-block; font-size: 14px; color: rgba(243, 238, 227, 0.85); transition: color 0.3s, transform 0.4s var(--ease-out); }
 .footer__col a:hover { color: var(--lavender); transform: translateX(4px); }
 
-/* giant wordmark, its lower part cut off by the page bottom; letters lift on hover */
-.footer__word { display: flex; justify-content: center; height: 0.68em; margin-top: 10px; font-size: min(19vw, 320px); font-weight: 700; letter-spacing: -0.06em; line-height: 0.82; color: var(--cream); user-select: none; overflow: hidden; }
-.footer__word span { display: inline-block; transition: transform 0.6s var(--ease-out), color 0.4s ease; transition-delay: calc(var(--i) * 25ms); }
-.footer__word:hover span { transform: translateY(-0.06em); }
-.footer__word span:hover { color: var(--lavender); }
+/* giant wordmark: whole letters, fading out from their middle down; static on hover */
+.footer__word { display: flex; justify-content: center; margin-top: 10px; padding-bottom: 0.02em;
+  -webkit-mask-image: linear-gradient(180deg, #000 58%, transparent 100%); mask-image: linear-gradient(180deg, #000 58%, transparent 100%); font-size: min(19vw, 320px); font-weight: 700; letter-spacing: -0.06em; line-height: 0.82; color: var(--cream); user-select: none; overflow: hidden; }

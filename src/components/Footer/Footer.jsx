@@ -58,9 +58,7 @@ export default function Footer() {
         ))}
       </div>
 
-      <div className="footer__word" aria-hidden="true">
-        {'nexora'.split('').map((ch, i) => <span key={i} style={{ '--i': i }}>{ch}</span>)}
-      </div>
+      <div className="footer__word" aria-hidden="true">nexora</div>
     </footer>
   )
 }
