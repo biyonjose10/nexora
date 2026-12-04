@@ -3,11 +3,11 @@ import './Spotlight.css'
 
 const img = (id) => `https://images.unsplash.com/${id}?w=800&q=80&auto=format&fit=crop`
 const ITEMS = [
-  { cat: 'Smartphones', brand: 'Apple', name: 'iPhone 16 Pro Max', specs: ['Apple A18 Pro', '6.9" Super Retina XDR, 120Hz', '8GB'], price: '₹1,34,900', image: img('photo-1592750475338-74b7b21085ab') },
+  { cat: 'Smartphones', brand: 'Apple', name: 'iPhone 16 Pro Max', specs: ['Apple A18 Pro', '6.9" Super Retina XDR, 120Hz', '8GB'], price: '₹1,34,900', image: img('photo-1726587912121-ea21fcc57ff8') },
   { cat: 'Laptops', brand: 'Apple', name: 'MacBook Pro 16" M4 Max', specs: ['Apple M4 Max', '16.2" Liquid Retina XDR, 120Hz', '36GB / 48GB / 64GB'], price: '₹2,99,900', image: img('photo-1588053631229-d04fd47cf0ad') },
   { cat: 'Smartphones', brand: 'Samsung', name: 'Galaxy S25 Ultra', specs: ['Snapdragon 8 Elite', '6.9" QHD+ AMOLED', '12GB'], price: '₹1,29,999', image: img('photo-1610945265064-0e34e5519bbf') },
-  { cat: 'Accessories', brand: 'Sony', name: 'Sony 65" Bravia XR A95K OLED', specs: ['QD-OLED', '4K HDR 120Hz', 'Cognitive Processor XR'], price: '₹2,99,990', image: img('photo-1461151304267-38535e780c79') },
-  { cat: 'Headphones', brand: 'Sony', name: 'Sony WH-1000XM6', specs: ['40mm HD', '4Hz - 40,000Hz', '30 hours (ANC on)'], price: '₹29,990', image: img('photo-1599669454699-248893623440') },
+  { cat: 'Accessories', brand: 'Sony', name: 'Sony 65" Bravia XR A95K OLED', specs: ['QD-OLED', '4K HDR 120Hz', 'Cognitive Processor XR'], price: '₹2,99,990', image: img('photo-1593359677879-a4bb92f829d1') },
+  { cat: 'Headphones', brand: 'Sony', name: 'Sony WH-1000XM6', specs: ['40mm HD', '4Hz - 40,000Hz', '30 hours (ANC on)'], price: '₹29,990', image: img('photo-1618366712010-f4ae9c647dcb') },
   { cat: 'Smartwatches', brand: 'Apple', name: 'Apple Watch Ultra 3', specs: ['46mm LTPO OLED Retina', 'Apple S10', '36 hours'], price: '₹45,900', image: img('photo-1579586337278-3befd40fd17a') },
 ]
 
@@ -41,6 +41,7 @@ export default function Spotlight() {
   const wrap = useRef(null)
   const track = useRef(null)
   const bar = useRef(null)
+  const intro = useRef(null)
 
   useEffect(() => {
     const onScroll = () => {
@@ -53,6 +54,7 @@ export default function Spotlight() {
       const max = Math.max(0, last.offsetLeft + last.offsetWidth - t.parentElement.clientWidth + parseFloat(getComputedStyle(t).paddingRight))
       t.style.transform = `translate3d(${-p * max}px,0,0)`
       bar.current.style.transform = `scaleX(${p})`
+      intro.current.style.opacity = Math.max(0, 1 - p * 2.2)
     }
     onScroll()
     addEventListener('scroll', onScroll, { passive: true })
@@ -63,7 +65,7 @@ export default function Spotlight() {
   return (
     <section className="spotlight" id="spotlight" ref={wrap}>
       <div className="spotlight__pin">
-        <div className="spotlight__intro">
+        <div className="spotlight__intro" ref={intro}>
           <span className="spotlight__eyebrow">Spotlight</span>
           <h2>Built to be<br /><em>held.</em></h2>
           <p>The devices our team reaches for first. Scroll to move through them, and each one opens with full specs and live stock.</p>

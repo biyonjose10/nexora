@@ -1,4 +1,4 @@
-.offer { background: var(--paper); padding: 40px var(--page-pad) 120px; }
+.offer { background: var(--paper); padding: 110px var(--page-pad) 120px; }
 .offer__card { position: relative; display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: 40px; padding: clamp(40px, 4.4vw, 70px); border-radius: 28px; overflow: hidden; color: var(--text);
   background: radial-gradient(60% 90% at 85% 80%, rgba(var(--glow), 0.38), transparent 70%), radial-gradient(50% 70% at 0% 0%, rgba(70, 60, 140, 0.25), transparent 70%), #17151f; }
 .offer__eyebrow { display: flex; align-items: center; gap: 12px; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted); }
