@@ -55,7 +55,7 @@
   inset: 0;
   z-index: 4;
   border-radius: inherit;
-  border: 2.25px solid color-mix(in srgb, var(--accent) 70%, transparent); /* every card takes the front product's colour */
+  border: 3px solid color-mix(in srgb, var(--accent) 70%, transparent); /* every card takes the front product's colour */
   pointer-events: none;
   transition: border-color 0.8s var(--ease), border-width 0.8s var(--ease);
 }
@@ -72,7 +72,7 @@
     0 40px 80px -24px rgba(0, 0, 0, 0.85);
 }
 .ring-card--d0 .ring-card__face--front::after {
-  border-width: 3px;
+  border-width: 3.5px;
   border-color: color-mix(in srgb, var(--accent) 80%, white);
 }
 .ring-card--d1 .ring-card__face--front {
