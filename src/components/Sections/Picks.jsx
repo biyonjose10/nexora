@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { magnet, release } from '../../utils/magnet.js'
 import './Picks.css'
 
 const img = (id) => `https://images.unsplash.com/${id}?w=700&q=80&auto=format&fit=crop`
@@ -48,7 +49,7 @@ export default function Picks() {
           </article>
         ))}
       </div>
-      <a href="#picks" className="picks__all" onClick={(e) => e.preventDefault()}>See all {tab.toLowerCase()} <span>→</span></a>
+      <a href="#picks" className="picks__all" onClick={(e) => e.preventDefault()} onMouseMove={magnet} onMouseLeave={release}>See all {tab.toLowerCase()} <span>→</span></a>
     </section>
   )
 }

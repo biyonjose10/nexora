@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { magnet, release } from '../../utils/magnet.js'
 import './ProductInfo.css'
 
 const LEAVE_MS = 320 // old copy slides out, then the new copy rises in
@@ -18,18 +19,6 @@ function ArrowRight() {
  * Each line sits in a mask; on a product change the old lines slide up and out,
  * then the new ones rise in one after another (keyed spans restart the animation).
  */
-// Magnetic pull: offset from the button's centre, up to 13px across and 9px down/up.
-function magnet(e) {
-  const el = e.currentTarget
-  const r = el.getBoundingClientRect()
-  el.style.setProperty('--mx', `${(((e.clientX - r.left) / r.width) - 0.5) * 26}px`)
-  el.style.setProperty('--my', `${(((e.clientY - r.top) / r.height) - 0.5) * 18}px`)
-}
-function release(e) {
-  e.currentTarget.style.setProperty('--mx', '0px')
-  e.currentTarget.style.setProperty('--my', '0px')
-}
-
 export default function ProductInfo({ product, index, total }) {
   const [shown, setShown] = useState({ product, index })
   const [leaving, setLeaving] = useState(false)
