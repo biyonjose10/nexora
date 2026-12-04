@@ -15,10 +15,11 @@
 .manifesto__text span.is-lit { color: var(--ink); }
 
 /* Stats under the manifesto: big bold figures, each one set a little lower than the last */
-.manifesto__stats { grid-column: 2; display: flex; gap: clamp(32px, 4vw, 72px); margin: 90px 0 0; }
-.manifesto__stat { margin-top: calc(var(--i) * 14px); opacity: 0; transform: translateY(24px);
+.manifesto__stats { grid-column: 2; display: flex; align-items: flex-start; margin: 90px 0 0; }
+.manifesto__stat { padding: 0 clamp(28px, 3.2vw, 56px); border-left: 1px solid rgba(21, 20, 28, 0.12); opacity: 0; transform: translateY(24px);
   transition: opacity 0.7s var(--ease-out), transform 0.9s var(--ease-out); transition-delay: calc(var(--i) * 0.1s); }
 .is-in .manifesto__stat { opacity: 1; transform: none; }
-.manifesto__stat dt { font-size: clamp(56px, 5.6vw, 88px); font-weight: 800; line-height: 0.9; letter-spacing: -0.06em; }
+.manifesto__stat dt { font-size: clamp(56px, 5.6vw, 88px); font-weight: 600; line-height: 0.9; letter-spacing: -0.05em; }
 .manifesto__stat dd { margin: 12px 0 0; font-size: 14px; font-weight: 500; color: rgba(21, 20, 28, 0.55); }
 .manifesto__stat:hover dt { color: var(--purple); transition: color 0.3s; }
+.manifesto__stat:first-child { padding-left: 0; border-left: 0; }
