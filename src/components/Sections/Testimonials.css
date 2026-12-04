@@ -1,0 +1,16 @@
+.voices { display: grid; grid-template-columns: minmax(200px, 26vw) 1fr; gap: 40px; align-items: center; min-height: 70vh; padding: 60px var(--page-pad) 140px; background: var(--paper); color: var(--ink); }
+.voices__eyebrow { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(21, 20, 28, 0.5); }
+.voices__side ul { list-style: none; margin: 22px 0 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.voices__side button { display: flex; align-items: center; gap: 12px; font-size: 13px; color: rgba(21, 20, 28, 0.45); transition: color 0.3s ease, transform 0.4s var(--ease-out); }
+.voices__side button:hover { color: rgba(21, 20, 28, 0.8); transform: translateX(3px); }
+.voices__side i { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: rgba(21, 20, 28, 0.1); font-style: normal; font-size: 11px; font-weight: 600; transition: background 0.35s ease, color 0.35s ease; }
+.voices__side .is-active { color: var(--ink); font-weight: 600; }
+.voices__side .is-active i { background: var(--ink); color: var(--cream); }
+
+.voices__quote { margin: 0; max-width: 1040px; animation: voices-in 0.7s var(--ease-out) both; }
+.voices__mark { display: block; height: 0.5em; font-family: var(--font-display); font-size: 84px; line-height: 0.9; color: var(--purple); }
+.voices__quote blockquote { margin: 18px 0 30px; font-size: clamp(30px, 3vw, 48px); font-weight: 600; letter-spacing: -0.04em; line-height: 1.12; }
+.voices__quote figcaption { display: flex; align-items: baseline; gap: 16px; padding-left: 40px; }
+.voices__quote figcaption b { font-size: 13px; font-weight: 600; }
+.voices__quote figcaption span { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(21, 20, 28, 0.5); }
+@keyframes voices-in { from { opacity: 0; transform: translateY(16px); } }

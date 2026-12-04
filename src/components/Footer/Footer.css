@@ -1,0 +1,34 @@
+.footer { position: relative; overflow: hidden; padding: 90px var(--page-pad) 0; color: var(--text);
+  background: radial-gradient(60% 50% at 70% 100%, rgba(var(--glow), 0.12), transparent 70%), var(--bg); }
+.footer__eyebrow { display: flex; align-items: center; gap: 12px; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted); }
+.footer__eyebrow::before { content: ''; width: 26px; height: 1px; background: currentColor; }
+.footer__eyebrow--plain::before { display: none; }
+
+.footer__drop { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; padding-bottom: 80px; border-bottom: 1px solid var(--line); }
+.footer__drop h2 { margin: 18px 0 0; font-size: clamp(40px, 4vw, 62px); font-weight: 700; letter-spacing: -0.05em; line-height: 1; color: var(--cream); }
+.footer__drop em { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.015em; color: rgba(240, 233, 216, 0.82); }
+.footer__field { display: flex; align-items: center; gap: 16px; border-bottom: 1px solid var(--line-strong); padding-bottom: 12px; transition: border-color 0.35s ease; }
+.footer__field:focus-within { border-color: rgba(240, 233, 216, 0.7); }
+.footer__field input { flex: 1; min-width: 0; background: none; border: 0; outline: none; font-size: clamp(18px, 1.5vw, 24px); color: var(--text); }
+.footer__field input::placeholder { color: rgba(243, 238, 227, 0.4); }
+.footer__field button { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--cream); color: var(--ink); font-size: 17px; transition: transform 0.45s var(--ease-out), background 0.3s; }
+.footer__field button:hover { transform: rotate(-45deg) scale(1.06); background: var(--cream-hover); }
+.footer__form.is-joined .footer__field button { background: var(--purple); color: #fff; transform: none; }
+.footer__form p { margin: 14px 0 0; font-size: 12px; color: var(--text-muted); }
+
+.footer__links { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 40px; padding: 60px 0 40px; }
+.footer__contact ul, .footer__col ul { list-style: none; margin: 0; padding: 0; }
+.footer__contact li { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; font-size: 13px; color: rgba(243, 238, 227, 0.78); }
+.footer__contact svg { flex: none; color: var(--text-muted); }
+.footer__social { display: flex; gap: 10px; margin-top: 26px; }
+.footer__social a { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line-strong); color: rgba(243, 238, 227, 0.8); transition: background 0.3s, color 0.3s, border-color 0.3s, transform 0.4s var(--ease-out); }
+.footer__social a:hover { background: var(--cream); color: var(--ink); border-color: var(--cream); transform: translateY(-3px); }
+.footer__col ul { display: flex; flex-direction: column; gap: 13px; margin-top: 22px; }
+.footer__col a { position: relative; display: inline-block; font-size: 14px; color: rgba(243, 238, 227, 0.85); transition: color 0.3s, transform 0.4s var(--ease-out); }
+.footer__col a:hover { color: var(--lavender); transform: translateX(4px); }
+
+/* giant wordmark, its lower part cut off by the page bottom; letters lift on hover */
+.footer__word { display: flex; justify-content: center; height: 0.68em; margin-top: 10px; font-size: min(19vw, 320px); font-weight: 700; letter-spacing: -0.06em; line-height: 0.82; color: var(--cream); user-select: none; overflow: hidden; }
+.footer__word span { display: inline-block; transition: transform 0.6s var(--ease-out), color 0.4s ease; transition-delay: calc(var(--i) * 25ms); }
+.footer__word:hover span { transform: translateY(-0.06em); }
+.footer__word span:hover { color: var(--lavender); }
