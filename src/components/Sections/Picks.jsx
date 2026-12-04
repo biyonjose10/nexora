@@ -4,10 +4,10 @@ import './Picks.css'
 const img = (id) => `https://images.unsplash.com/${id}?w=700&q=80&auto=format&fit=crop`
 const SETS = {
   "Editor's picks": [
-    { brand: 'Samsung', name: 'Samsung Galaxy Z Fold 6', rating: '4.7 (134)', price: '₹1,64,999', was: '₹1,79,999', image: img('photo-1610945265064-0e34e5519bbf') },
-    { brand: 'Apple', name: 'Apple iPhone 16', rating: '4.7 (456)', price: '₹79,900', was: '₹89,900', image: img('photo-1592750475338-74b7b21085ab'), tag: 'New' },
-    { brand: 'Apple', name: 'iPad Pro M4 12.9"', rating: '4.9 (213)', price: '₹1,09,900', was: '₹1,19,900', image: img('photo-1544244015-0df4b3ffc6b0') },
-    { brand: 'Apple', name: 'Apple Watch Series 10', rating: '4.8 (445)', price: '₹45,900', was: '₹49,900', image: img('photo-1523395451704-22c6fb0522cf') },
+    { brand: 'Samsung', name: 'Samsung Galaxy Z Fold 6', rating: '4.7 (134)', price: '₹1,64,999', was: '₹1,79,999', image: img('photo-1610945265064-0e34e5519bbf'), hover: img('photo-1721864428866-811f04fbd1cd') },
+    { brand: 'Apple', name: 'Apple iPhone 16', rating: '4.7 (456)', price: '₹79,900', was: '₹89,900', image: img('photo-1592750475338-74b7b21085ab'), hover: img('photo-1701393433326-c29715d11d72'), tag: 'New' },
+    { brand: 'Apple', name: 'iPad Pro M4 12.9"', rating: '4.9 (213)', price: '₹1,09,900', was: '₹1,19,900', image: img('photo-1544244015-0df4b3ffc6b0'), hover: img('photo-1760708369071-e8a50a8979cb') },
+    { brand: 'Apple', name: 'Apple Watch Series 10', rating: '4.8 (445)', price: '₹45,900', was: '₹49,900', image: img('photo-1523395451704-22c6fb0522cf'), hover: img('photo-1579586337278-3befd40fd17a') },
   ],
 }
 SETS.Trending = [...SETS["Editor's picks"]].reverse()
@@ -32,6 +32,7 @@ export default function Picks() {
           <article className="pick" key={p.name} style={{ '--i': i }}>
             <div className="pick__media">
               <img src={p.image} alt={p.name} loading="lazy" />
+              <img className="pick__alt" src={p.hover} alt="" loading="lazy" aria-hidden="true" />
               {p.tag && <span className="pick__tag">{p.tag}</span>}
               <button type="button" aria-label="Save" className={`pick__heart${liked[p.name] ? ' is-on' : ''}`}
                 onClick={() => setLiked((l) => ({ ...l, [p.name]: !l[p.name] }))}>♥</button>

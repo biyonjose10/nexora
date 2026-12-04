@@ -27,3 +27,7 @@
 .picks__all { display: flex; align-items: center; gap: 12px; width: max-content; margin: 40px auto 0; padding: 8px 8px 8px 20px; border: 1px solid rgba(21, 20, 28, 0.15); border-radius: 999px; font-size: 13px; font-weight: 600; }
 .picks__all span { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: var(--cream); transition: transform 0.35s var(--ease-out); }
 .picks__all:hover span { transform: translateX(4px); }
+/* Second photo fades in over the first on hover */
+.pick__media .pick__alt { position: absolute; inset: 0; opacity: 0; transform: scale(1.08); transition: opacity 0.5s ease, transform 0.9s var(--ease-out); }
+.pick:hover .pick__media .pick__alt { opacity: 1; transform: scale(1); }
+.pick__tag, .pick__heart { z-index: 2; }
