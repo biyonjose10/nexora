@@ -18,12 +18,12 @@ function ArrowRight() {
  * Each line sits in a mask; on a product change the old lines slide up and out,
  * then the new ones rise in one after another (keyed spans restart the animation).
  */
-// Magnetic pull: offset from the button's centre, up to 9px across and 6px down/up.
+// Magnetic pull: offset from the button's centre, up to 13px across and 9px down/up.
 function magnet(e) {
   const el = e.currentTarget
   const r = el.getBoundingClientRect()
-  el.style.setProperty('--mx', `${(((e.clientX - r.left) / r.width) - 0.5) * 18}px`)
-  el.style.setProperty('--my', `${(((e.clientY - r.top) / r.height) - 0.5) * 12}px`)
+  el.style.setProperty('--mx', `${(((e.clientX - r.left) / r.width) - 0.5) * 26}px`)
+  el.style.setProperty('--my', `${(((e.clientY - r.top) / r.height) - 0.5) * 18}px`)
 }
 function release(e) {
   e.currentTarget.style.setProperty('--mx', '0px')

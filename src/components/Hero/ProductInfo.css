@@ -169,7 +169,7 @@
 }
 .product-info__cta:hover .product-info__cta-icon {
   --cta-mix: 85%;
-  transform: translate(calc(var(--mx, 0px) * 0.5), calc(var(--my, 0px) * 0.5)) scale(1.06);
+  transform: translate(calc(var(--mx, 0px) * 0.6), calc(var(--my, 0px) * 0.6)) scale(1.06);
 }
 .product-info__cta:hover .product-info__cta-icon svg {
   transform: translateX(2px) rotate(-45deg);
