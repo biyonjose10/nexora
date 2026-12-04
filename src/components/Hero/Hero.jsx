@@ -2,7 +2,7 @@ import { useCallback, useState } from 'react'
 import { products } from '../../data/products.js'
 import { useAutoRotate } from '../../hooks/useAutoRotate.js'
 import CategoryNav from '../CategoryNav/CategoryNav.jsx'
-import HeroBackdrop from './HeroBackdrop.jsx'
+import HeroBackdrop, { Dust } from './HeroBackdrop.jsx'
 import ProductInfo from './ProductInfo.jsx'
 import RingShowcase from './RingShowcase.jsx'
 import './Hero.css'
@@ -58,6 +58,8 @@ export default function Hero() {
         onHoverChange={handleHover}
         onDragChange={handleDrag}
       />
+
+      <Dust />
 
       <ProductInfo product={products[active]} index={active} total={COUNT} />
 

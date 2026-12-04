@@ -35,3 +35,23 @@ export default function HeroBackdrop() {
     </div>
   )
 }
+
+// [left %, top %, size px, drift x px, drift y px, duration s, delay s]
+const DUST = [
+  [52, 30, 2, 40, -60, 14, 0], [61, 62, 1.5, -30, -80, 18, 3], [70, 22, 2.5, 50, 40, 16, 6],
+  [78, 48, 1.5, -40, -50, 20, 2], [86, 70, 2, 30, -70, 15, 8], [92, 34, 1.5, -50, 30, 19, 5],
+  [66, 80, 2, 20, -90, 17, 10], [57, 50, 1.5, 60, -30, 21, 7], [82, 16, 2, -20, 60, 18, 12],
+  [74, 60, 1, 40, -40, 13, 4],
+]
+
+/** A few slow dust motes drifting through the ring, in front of the cards. */
+export function Dust() {
+  return (
+    <div className="hero-dust" aria-hidden="true">
+      {DUST.map(([x, y, s, dx, dy, t, d], i) => (
+        <span key={i} className="hero-dust__mote"
+          style={{ left: `${x}%`, top: `${y}%`, '--s': `${s}px`, '--dx': `${dx}px`, '--dy': `${dy}px`, '--t': `${t}s`, '--d': `${-d}s` }} />
+      ))}
+    </div>
+  )
+}
