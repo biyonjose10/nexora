@@ -1,4 +1,10 @@
-// Stub: replaced by the full component.
+import './ScrollIndicator.css'
+
 export default function ScrollIndicator() {
-  return null
+  return (
+    <div className="scroll-indicator" aria-hidden="true">
+      <span className="scroll-indicator__label">Scroll</span>
+      <span className="scroll-indicator__line" />
+    </div>
+  )
 }

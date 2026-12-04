@@ -5,3 +5,6 @@ lab.html
 graphify-out
 *.log
 .DS_Store
+
+.vercel
+.env*

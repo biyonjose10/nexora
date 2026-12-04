@@ -1,0 +1,104 @@
+/* Category row under the header: six links on one baseline, "drag the ring" hint at the right. */
+.category-nav {
+  position: relative; /* paints above the header glow that spills down */
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  flex-shrink: 0;
+  padding: 18px var(--page-pad) 14px;
+}
+
+.category-nav__list {
+  display: flex;
+  align-items: flex-end; /* names share a baseline; numbers sit above their names */
+  gap: 40px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.category-nav__item {
+  flex-shrink: 0;
+}
+
+.category-nav__link {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  border-radius: 4px;
+}
+
+.category-nav__num {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: 0.1em;
+  color: var(--text-faint);
+  transition: color 0.25s ease;
+}
+
+.category-nav__name {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  transition: color 0.25s ease;
+}
+
+.category-nav__link:hover .category-nav__name,
+.category-nav__link:focus-visible .category-nav__name {
+  color: #fff;
+}
+
+.category-nav__link:hover .category-nav__num,
+.category-nav__link:focus-visible .category-nav__num {
+  color: var(--purple);
+}
+
+.category-nav__hint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  margin: 0 0 1px; /* lines the small caps up with the names' baseline */
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  white-space: nowrap;
+}
+
+.category-nav__hint-icon {
+  flex-shrink: 0;
+  color: rgba(245, 245, 247, 0.55);
+}
+
+.category-nav__hint-text {
+  margin-right: -0.24em; /* drop the trailing letter-spacing so it ends on the page edge */
+}
+
+@media (max-width: 860px) {
+  .category-nav__list {
+    flex: 1;
+    min-width: 0;
+    gap: 28px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    /* room for focus rings inside the scroller */
+    margin: -6px -4px;
+    padding: 6px 4px;
+  }
+
+  .category-nav__list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .category-nav__hint {
+    display: none;
+  }
+}

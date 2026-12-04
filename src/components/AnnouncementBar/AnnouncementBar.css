@@ -1,0 +1,88 @@
+/* Announcement bar: thin strip on the page background, divider underneath. */
+.announce {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  height: 38px;
+  /* equal padding both sides keeps the text centred and clear of the close button */
+  padding: 0 calc(var(--page-pad) + 32px);
+  opacity: 1;
+  transition:
+    height 0.35s var(--ease),
+    opacity 0.35s var(--ease);
+}
+
+.announce::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.14);
+  pointer-events: none;
+}
+
+.announce.is-closing {
+  height: 0;
+  opacity: 0;
+  overflow: hidden; /* only while collapsing, so focus rings are never clipped otherwise */
+}
+
+.announce__text {
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  padding-left: 0.2em; /* balances the trailing letter-spacing so the text sits truly centred */
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(245, 245, 247, 0.6);
+}
+
+.announce__close {
+  position: absolute;
+  top: 50%;
+  right: calc(var(--page-pad) - 8px); /* icon edge lines up with the page padding */
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-top: -14px;
+  border-radius: 50%;
+  color: rgba(245, 245, 247, 0.62);
+  transition: color 0.25s ease;
+}
+
+.announce__close svg {
+  transition: transform 0.3s var(--ease-out);
+}
+
+.announce__close:hover,
+.announce__close:focus-visible {
+  color: #fff;
+}
+
+.announce__close:hover svg,
+.announce__close:focus-visible svg {
+  transform: rotate(90deg);
+}
+
+@media (max-width: 860px) {
+  .announce__text {
+    font-size: 10.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .announce,
+  .announce__close svg {
+    transition-duration: 0.01s;
+  }
+}
