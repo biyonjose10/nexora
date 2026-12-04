@@ -59,6 +59,14 @@ export default function Footer() {
       </div>
 
       <div className="footer__word" aria-hidden="true">nexora</div>
+
+      <div className="footer__bar">
+        <span>© 2026 Nexora Technologies Pvt. Ltd.</span>
+        <button type="button" className="footer__top" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
+          Back to the top
+          <i aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M7 11.5v-9M3 6.5l4-4 4 4" /></svg></i>
+        </button>
+      </div>
     </footer>
   )
 }
