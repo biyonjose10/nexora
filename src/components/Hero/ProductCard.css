@@ -144,7 +144,7 @@
     transparent 60%
   );
   transform: translate(-50%, 50%);
-  animation: ring-card-shine 5.5s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+  animation: ring-card-shine 7s cubic-bezier(0.45, 0, 0.25, 1) infinite;
   animation-delay: calc(var(--i) * -0.9s);
 }
 @keyframes ring-card-shine {
