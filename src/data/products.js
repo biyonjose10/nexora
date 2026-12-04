@@ -17,7 +17,7 @@ export const products = [
       { label: 'Battery', value: '5,000 mAh · 65 W' },
     ],
     price: '$1,099',
-    image: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=900&q=80&auto=format&fit=crop',
+    image: 'https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=900&q=80&auto=format&fit=crop',
   },
   {
     id: 'vector-book-16',
