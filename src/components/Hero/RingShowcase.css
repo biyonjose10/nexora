@@ -1,6 +1,6 @@
 /* The ring is drawn on a full-hero layer so cards can reach over the copy, while a
    separate hit area on the right takes the pointer (hover pause, tilt, drag).
-   Geometry measured from the reference at 1440 x 900: front card 450 x 600 centred at
+   Geometry at 1440 x 900: front card 450 x 600 centred at
    x = 63.9% of the hero, ring radius 1.5 card widths, camera eye at 35% of the hero height. */
 .hero__ring-layer {
   --ring-x: 63.9%;
@@ -78,7 +78,7 @@
   right: 0;
   bottom: var(--catnav-h);
   left: 30%; /* starts right of the buttons, so the left cards are clickable too */
-  z-index: 3; /* normal arrow cursor here, as in the reference; grabbing only mid-drag */
+  z-index: 3; /* normal arrow cursor here; grabbing only mid-drag */
   touch-action: pan-y; /* horizontal drags spin the ring, vertical swipes still scroll */
   user-select: none;
   -webkit-user-select: none;

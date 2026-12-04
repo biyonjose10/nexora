@@ -1,9 +1,65 @@
 /* Header: transparent row. Logo + nav on the left, search + actions on the right. */
-.site-header {
+/* The slot keeps the header's space in the page, so pinning the header never shifts the layout. */
+.site-header-slot {
   position: relative;
+  z-index: 60;
   flex-shrink: 0;
   height: var(--header-h);
 }
+
+.site-header {
+  position: relative;
+  height: var(--header-h);
+}
+
+/* Scrolled past: pinned to the window as translucent frosted glass, hidden until you scroll up */
+.site-header.is-floating {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  transform: translateY(-105%);
+  background: rgba(10, 10, 16, 0.5);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  backdrop-filter: blur(18px) saturate(1.5);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 12px 32px -20px rgba(0, 0, 0, 0.7);
+}
+.site-header.is-floating.is-shown {
+  transform: translateY(0);
+}
+.site-header.is-anim {
+  transition:
+    transform 0.45s var(--ease-out),
+    background-color 0.4s ease,
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+/* Over a light (paper) section: pale glass, dark text */
+.site-header.is-light {
+  background: rgba(243, 239, 230, 0.58);
+  border-bottom-color: rgba(21, 20, 28, 0.08);
+  box-shadow: 0 12px 32px -22px rgba(21, 20, 28, 0.35);
+}
+.site-header.is-light .site-logo,
+.site-header.is-light .site-logo__word { color: var(--ink); }
+.site-header.is-light .site-logo__mark { background: var(--ink); color: var(--cream); }
+.site-header.is-light .site-nav__link { color: rgba(21, 20, 28, 0.88); }
+.site-header.is-light .site-nav__link:hover,
+.site-header.is-light .site-nav__link:focus-visible { color: var(--ink); }
+.site-header.is-light .site-search { border-color: rgba(21, 20, 28, 0.12); background: rgba(21, 20, 28, 0.04); }
+.site-header.is-light .site-search:hover { border-color: rgba(21, 20, 28, 0.22); }
+.site-header.is-light .site-search__icon { color: rgba(21, 20, 28, 0.7); }
+.site-header.is-light .site-search__input { color: var(--ink); }
+.site-header.is-light .site-search__input::placeholder { color: rgba(21, 20, 28, 0.5); }
+.site-header.is-light .site-search__kbd { border-color: rgba(21, 20, 28, 0.2); color: rgba(21, 20, 28, 0.45); }
+.site-header.is-light .site-icon-btn { color: var(--ink); }
+.site-header.is-light .site-icon-btn:hover,
+.site-header.is-light .site-icon-btn:focus-visible { background: rgba(21, 20, 28, 0.06); }
+.site-header.is-light .site-signin { background: var(--ink); color: var(--cream); }
+.site-header.is-light .site-signin:hover,
+.site-header.is-light .site-signin:focus-visible { background: #2a2834; box-shadow: 0 8px 24px -8px rgba(21, 20, 28, 0.45); }
 
 .site-header__inner {
   display: flex;
@@ -76,7 +132,7 @@
 .site-nav__list {
   display: flex;
   align-items: center;
-  gap: 35px; /* lands each item where the reference has it (words render ~3px narrower here) */
+  gap: 35px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -186,7 +242,7 @@
   background: transparent;
   font-size: 15.5px;
   font-weight: 500;
-  letter-spacing: 0.04em; /* the reference sets this text ~9% wider than plain Inter Tight */
+  letter-spacing: 0.04em;
   color: var(--text);
   -webkit-appearance: none;
   appearance: none;
@@ -283,7 +339,7 @@
   font-size: 15px;
   font-weight: 500;
   line-height: 1;
-  letter-spacing: 0.06em; /* matches the reference label width (49px) */
+  letter-spacing: 0.06em;
   white-space: nowrap;
   transition:
     background-color 0.25s ease,

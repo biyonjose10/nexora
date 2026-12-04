@@ -1,5 +1,5 @@
 /* Category row along the bottom of the first screen: six columns that follow the 3D ring,
-   the "drag the ring" hint and the scroll cue at the right. Measured at 1440 x 900. */
+   the "drag the ring" hint and the scroll cue at the right. Tuned at 1440 x 900. */
 .category-nav {
   --catnav-col: clamp(120px, 11.8vw, 190px); /* one column = its track + the gap after it */
   --catnav-gap: 22px;

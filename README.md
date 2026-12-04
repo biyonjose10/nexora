@@ -13,6 +13,7 @@ npm run dev
 
 ## Structure
 
-- `src/components/` — one folder per section (announcement bar, header, categories, hero, cursor)
+- `src/components/` — announcement bar, header (hides on scroll down, returns as frosted glass on scroll up), hero with the 3D ring and category row, joystick cursor, footer
+- `src/components/Sections/` — the scroll sections: manifesto with count-up stats, category bento, product picks, pinned spotlight carousel, launch offer with countdown, service promises and partner marquee, testimonials
 - `src/data/products.js` — the six products in the hero ring
 - `src/styles/global.css` — colours, fonts, spacing and motion tokens

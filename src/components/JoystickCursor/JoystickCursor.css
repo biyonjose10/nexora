@@ -1,6 +1,6 @@
 /* Joystick cursor: a small dot that tracks the mouse 1:1 and a thin ring that
    trails it on a spring (motion lives in JoystickCursor.jsx). The system arrow stays
-   visible, as on the reference. Tune the two sizes here. */
+   visible. Tune the two sizes here. */
 .joystick-cursor {
   --cursor-outer: 38px;
   --cursor-inner: 7px;

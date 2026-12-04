@@ -34,7 +34,7 @@
   --radius-lg: 20px;
   --radius-pill: 999px;
 
-  /* layout (reference measured at 1440 x 900) */
+  /* layout (tuned at 1440 x 900) */
   --page-pad: clamp(16px, 1.65vw, 32px);
   --announce-h: 44px;
   --header-h: 82px;

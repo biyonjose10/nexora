@@ -18,6 +18,18 @@ function ArrowRight() {
  * Each line sits in a mask; on a product change the old lines slide up and out,
  * then the new ones rise in one after another (keyed spans restart the animation).
  */
+// Magnetic pull: offset from the button's centre, up to 9px across and 6px down/up.
+function magnet(e) {
+  const el = e.currentTarget
+  const r = el.getBoundingClientRect()
+  el.style.setProperty('--mx', `${(((e.clientX - r.left) / r.width) - 0.5) * 18}px`)
+  el.style.setProperty('--my', `${(((e.clientY - r.top) / r.height) - 0.5) * 12}px`)
+}
+function release(e) {
+  e.currentTarget.style.setProperty('--mx', '0px')
+  e.currentTarget.style.setProperty('--my', '0px')
+}
+
 export default function ProductInfo({ product, index, total }) {
   const [shown, setShown] = useState({ product, index })
   const [leaving, setLeaving] = useState(false)
@@ -68,7 +80,7 @@ export default function ProductInfo({ product, index, total }) {
       </div>
 
       <div className="product-info__actions">
-        <a href="#shop" className="product-info__cta" onClick={(e) => e.preventDefault()}>
+        <a href="#shop" className="product-info__cta" onClick={(e) => e.preventDefault()} onMouseMove={magnet} onMouseLeave={release}>
           <span className="product-info__mask">
             <span key={`${k}-s`} className="product-info__rise" style={{ '--d': '0.22s' }}>
               {p.cta}
