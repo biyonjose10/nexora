@@ -44,7 +44,7 @@
   .hero-backdrop__dot { animation: none; opacity: 0.5; }
 }
 
-.hero-dust { position: absolute; inset: 0 0 var(--catnav-h) 0; z-index: 2; overflow: hidden; pointer-events: none; }
+.hero-dust { position: absolute; inset: 0 0 var(--catnav-h) 0; z-index: 0; /* behind the ring, so cards hide it */ overflow: hidden; pointer-events: none; }
 .hero-dust__mote {
   position: absolute; width: var(--s); height: var(--s); border-radius: 50%;
   background: rgba(230, 224, 255, 0.9); box-shadow: 0 0 6px rgba(170, 159, 255, 0.8);
