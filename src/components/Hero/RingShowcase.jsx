@@ -121,11 +121,32 @@ export default function RingShowcase({ products, step, onStepChange, onHoverChan
     setTiltTarget(ny * TILT_MAX_X, -nx * TILT_MAX_Y)
   }
 
+  // A click (no drag) on a side card turns the ring the shorter way to bring it to the front.
+  // Cards ignore the pointer, so find the one under the cursor from their on-screen boxes,
+  // preferring the card nearest the front when boxes overlap.
+  const clickCard = (x, y) => {
+    let best = null
+    tiltEls.current.forEach((el, i) => {
+      if (!el) return
+      const r = el.getBoundingClientRect()
+      if (x < r.left || x > r.right || y < r.top || y > r.bottom) return
+      const dist = Math.min(mod(i - active, count), mod(active - i, count))
+      if (!best || dist < best.dist) best = { i, dist }
+    })
+    if (!best || best.dist === 0) return
+    let delta = mod(best.i - active, count)
+    if (delta > count / 2) delta -= count
+    onStepChange(step + delta)
+  }
+
   const endDrag = (e) => {
     const d = dragRef.current
     if (!d || d.id !== e.pointerId) return
     dragRef.current = null
-    if (!d.moved) return
+    if (!d.moved) {
+      clickCard(e.clientX, e.clientY)
+      return
+    }
     const finalStep = Math.round(-d.rot / stepDeg)
     const ring = ringRef.current
     ring.classList.remove('is-dragging')

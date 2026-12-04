@@ -77,7 +77,7 @@
   top: 0;
   right: 0;
   bottom: var(--catnav-h);
-  left: 44%;
+  left: 30%; /* starts right of the buttons, so the left cards are clickable too */
   z-index: 3; /* normal arrow cursor here, as in the reference; grabbing only mid-drag */
   touch-action: pan-y; /* horizontal drags spin the ring, vertical swipes still scroll */
   user-select: none;
