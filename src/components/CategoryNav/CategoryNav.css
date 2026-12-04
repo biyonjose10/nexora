@@ -51,14 +51,14 @@
   transition: background-color 0.35s ease;
 }
 
-/* Countdown fill: reveals a lavender-to-cream gradient left to right over one cycle. */
+/* Countdown fill: reveals the front product colour left to right over one cycle. */
 .category-nav__fill {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   height: 1.5px;
-  background: linear-gradient(90deg, var(--lavender), var(--cream));
+  background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 45%, white)); /* front product colour */
   animation: category-nav-fill var(--catnav-duration) linear both;
   transition: opacity 0.4s var(--ease-out);
 }
